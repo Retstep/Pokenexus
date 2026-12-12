@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'pokedex-nexus-shell-v0.5-icon';
+const SHELL_CACHE = 'pokedex-nexus-shell-v0.5.1-themes';
 const SHELL_ASSETS = [
   './',
   './index.html',

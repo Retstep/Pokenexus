@@ -44,17 +44,48 @@ footer{text-align:center;color:#6f819e;font-size:11px;padding:24px 10px}
 .evos{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}.evo{background:#18263a;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:11px;text-transform:capitalize}.evo img{width:65px;display:block}.evo-tree{display:grid;gap:9px}.evo-level{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}.evo-card{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:150px}.evo-condition{font-size:10px;line-height:1.35;text-align:center;color:#b9c9df;background:#101b2b;border:1px solid #2b405c;border-radius:9px;padding:6px 8px;max-width:150px}.evo-btn,.form-btn{background:#18263a;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 10px;text-transform:capitalize}.evo-btn img{display:block;width:72px;height:72px;object-fit:contain}.evo-arrow{color:var(--cyan);font-weight:800}.form-list{display:flex;flex-wrap:wrap;gap:7px}
 @media(min-width:650px){header,main{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,1fr)}.modal{align-items:center}.sheet{border-radius:24px}}
 @media(min-width:950px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Temas visuais — seleção salva localmente */
+body[data-theme="crimson"]{--bg:#170b10;--panel:#28121b;--panel2:#391a27;--line:#693044;--text:#fff0f2;--muted:#d0a2ae;--cyan:#ff536b;--violet:#d36b91;--green:#ffb36b;background:radial-gradient(ellipse at 50% -15%,#572033 0%,#170b10 58%)}
+body[data-theme="ocean"]{--bg:#071519;--panel:#10272d;--panel2:#173840;--line:#28515a;--text:#e8ffff;--muted:#91b9bd;--cyan:#45e0d0;--violet:#4ca9db;--green:#8ce6b2;background:radial-gradient(ellipse at 50% -15%,#17434c 0%,#071519 58%)}
+body[data-theme="nebula"]{--bg:#130b20;--panel:#211331;--panel2:#302044;--line:#52366c;--text:#f7edff;--muted:#bba5d1;--cyan:#d58aff;--violet:#ff75c8;--green:#8de6cf;background:radial-gradient(ellipse at 50% -15%,#45245e 0%,#130b20 58%)}
+body[data-theme="golden"]{--bg:#17130a;--panel:#282113;--panel2:#3a301b;--line:#65532d;--text:#fff7df;--muted:#c7b88e;--cyan:#e7bd58;--violet:#bd8b42;--green:#b7c879;background:radial-gradient(ellipse at 50% -15%,#55421c 0%,#17130a 58%)}
+body[data-theme="light"]{--bg:#edf1f7;--panel:#ffffff;--panel2:#e2e9f3;--line:#c4cfdd;--text:#172235;--muted:#607087;--cyan:#087fa5;--violet:#7550b5;--green:#16845f;background:radial-gradient(ellipse at 50% -15%,#d5e7f4 0%,#edf1f7 58%)}
+body[data-theme="classic"]{--bg:#d9e0dc;--panel:#b9c5c0;--panel2:#aab8b1;--line:#52645e;--text:#182923;--muted:#425c51;--cyan:#b9232e;--violet:#8c2632;--green:#356c4d;background:linear-gradient(180deg,#aebdb5 0%,#d9e0dc 55%)}
+body[data-theme="classic"] .toolbar{background:#c7d1cbeF;border-color:#71847a}
+body[data-theme="classic"] .search,body[data-theme="classic"] select{background:#e8eee9;color:#182923;border-color:#71847a}
+body[data-theme="classic"] .card{background:linear-gradient(145deg,#e9efea,#cbd6cf);border-color:#71847a;box-shadow:inset 0 0 0 1px #ffffff88}
+body[data-theme="classic"] .card:after{opacity:.04}
+body[data-theme="classic"] .type{background:#d0dbd3;color:#243c31}
+body[data-theme="classic"] .form-tag{background:#f3d9d9;color:#8d202a;border-color:#c47b80}
+body[data-theme="classic"] .loadmore{background:#c52d38;color:#fff;border-color:#8f2028}
+body[data-theme="classic"] .logo{background:linear-gradient(145deg,#e34a50,#a91e2b);color:#fff;border-color:#86212a;box-shadow:0 0 0 3px #f3eeee}
+body[data-theme="classic"] .sheet{background:linear-gradient(160deg,#e8eee9,#cbd6cf 70%);border-color:#71847a}
+body[data-theme="classic"] .close,body[data-theme="classic"] .evo-btn,body[data-theme="classic"] .form-btn,body[data-theme="classic"] .evo{background:#d8e2da;color:#182923;border-color:#71847a}
+body[data-theme="classic"] .chip,body[data-theme="classic"] .evo-condition{background:#e8eee9;color:#243c31;border-color:#87988e}
+body[data-theme="classic"] .section h3,body[data-theme="classic"] .dexno{color:#b9232e}
+body[data-theme="classic"] .bar{background:#bdc9c1}
+body[data-theme="classic"] .bar i{background:linear-gradient(90deg,#c52d38,#e3a24a)}
+body[data-theme="classic"] .install-btn{background:#f3d9d9;color:#a51f2a;border-color:#c47b80}
+body[data-theme="light"] .toolbar{background:#edf1f7eF}
+body[data-theme="light"] .search,body[data-theme="light"] select{background:#fff;color:var(--text)}
+body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#e7edf5)}
+body[data-theme="light"] .sheet{background:linear-gradient(160deg,#fff,#e8eef6 70%)}
+body[data-theme="light"] .close,body[data-theme="light"] .evo-btn,body[data-theme="light"] .form-btn,body[data-theme="light"] .evo{background:#e7edf5;color:var(--text)}
+body[data-theme="light"] .chip,body[data-theme="light"] .evo-condition{background:#f5f7fb;color:var(--text);border-color:var(--line)}
+
 </style>
 </head>
 <body>
 <header>
- <div class="header-top"><div class="brand"><div class="logo">◉</div><div><h1>POKÉDEX NEXUS</h1><div class="subtitle">Pokémon database · v0.5 PWA</div></div></div><button id="installBtn" class="install-btn" type="button" hidden>⬇ Instalar app</button></div>
+ <div class="header-top"><div class="brand"><div class="logo">◉</div><div><h1>POKÉDEX NEXUS</h1><div class="subtitle">Pokémon database · v0.5.1 PWA</div></div></div><button id="installBtn" class="install-btn" type="button" hidden>⬇ Instalar app</button></div>
  <div class="hero"><h2>Explore o universo Pokémon.</h2><p>Pesquise espécies, descubra gerações e consulte informações.</p></div>
 </header>
 <main>
  <section class="toolbar">
   <input id="search" class="search" type="search" placeholder="Buscar por nome ou número..." autocomplete="off">
   <div class="filters">
+   <select id="themeSelect" aria-label="Escolher tema"><option value="nexus">Tema: Nexus Original</option><option value="crimson">Tema: Crimson</option><option value="ocean">Tema: Ocean</option><option value="nebula">Tema: Nebula</option><option value="golden">Tema: Golden</option><option value="light">Tema: Light</option><option value="classic">Tema: Pokédex Clássica</option></select>
    <select id="generation"><option value="">Todas as gerações</option></select>
    <select id="type"><option value="">Todos os tipos</option></select>
    <select id="category"><option value="">Todas as categorias</option><option value="base">Pokémon comuns</option><option value="regional">Formas regionais</option><option value="mega">Mega Evoluções</option><option value="gmax">Gigantamax</option><option value="other">Outras formas</option></select>
@@ -64,12 +95,30 @@ footer{text-align:center;color:#6f819e;font-size:11px;padding:24px 10px}
  <div class="status"><span id="count">Preparando Pokédex...</span><span id="connection">● Conectando</span></div>
  <section id="grid" class="grid"><div class="loading">Carregando dados da PokéAPI...</div></section>
  <button id="loadmore" class="loadmore" hidden>Carregar mais Pokémon</button>
- <footer>POKÉDEX NEXUS v0.5 · Dados fornecidos pela PokéAPI · Interface instalável em HTTPS; fichas e imagens não salvas exigem internet.</footer>
+ <footer>POKÉDEX NEXUS v0.5.1 · Dados fornecidos pela PokéAPI · Interface instalável em HTTPS; fichas e imagens não salvas exigem internet.</footer>
 </main>
 <div id="modal" class="modal" role="dialog" aria-modal="true">
  <article class="sheet"><button class="close" id="close">Fechar ✕</button><div id="detail"><div class="loading">Carregando...</div></div></article>
 </div>
 <script>
+
+// v0.5.1 — temas visuais persistentes
+const themeSelect=$('themeSelect');
+const validThemes=['nexus','crimson','ocean','nebula','golden','light','classic'];
+function applyTheme(theme,save=true){
+ const chosen=validThemes.includes(theme)?theme:'nexus';
+ document.body.dataset.theme=chosen;
+ if(themeSelect)themeSelect.value=chosen;
+ const colors={nexus:'#090d16',crimson:'#170b10',ocean:'#071519',nebula:'#130b20',golden:'#17130a',light:'#edf1f7',classic:'#d9e0dc'};
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=colors[chosen];
+ if(save){try{localStorage.setItem('nexus-theme-v1',chosen)}catch{}}
+}
+let savedTheme='nexus';
+try{savedTheme=localStorage.getItem('nexus-theme-v1')||'nexus'}catch{}
+applyTheme(savedTheme,false);
+if(themeSelect)themeSelect.addEventListener('change',()=>applyTheme(themeSelect.value));
+
 const API='https://pokeapi.co/api/v2';
 const generations=[
  ['Geração I · Kanto',1,151],['Geração II · Johto',152,251],['Geração III · Hoenn',252,386],

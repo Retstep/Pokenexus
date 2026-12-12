@@ -60,3 +60,13 @@ Limitações importantes desta versão (v0.5):
 - Nesta etapa v0.5, apenas a interface do aplicativo fica salva no Service Worker; fichas detalhadas e imagens que ainda não estiverem em cache continuam precisando de internet. O cache automático de fichas/imagens será feito na próxima etapa (v0.5.1).
 
 - Ícone atualizado com a imagem da Pokédex enviada (192x192 e 512x512 com margem segura para Android).
+
+
+ATUALIZAÇÃO 0.5.1 — TEMAS VISUAIS
+- Adicionado seletor de aparência na barra de filtros.
+- Temas disponíveis: Nexus Original, Crimson, Ocean, Nebula, Golden, Light e Pokédex Clássica.
+- O tema Pokédex Clássica usa corpo vermelho, superfícies cinza-esverdeadas e visor claro inspirado nos aparelhos Pokédex clássicos.
+- A preferência é salva no navegador usando localStorage (nexus-theme-v1).
+- O tema escolhido permanece após recarregar/abrir novamente no mesmo navegador.
+- Cache do Service Worker atualizado para distribuir a nova interface.
+- Esta atualização não altera dados, filtros, evolução, imagens ou paginação.
