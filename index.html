@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Pokédex Nexus</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--panel2:#172235;--line:#26344b;--text:#eef4ff;--muted:#91a2bd;--cyan:#42d9ff;--violet:#a78bfa;--green:#5ee0b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#172b47 0%,#080b12 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+header{padding:22px 16px 16px;max-width:1100px;margin:auto}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.install-btn[hidden]{display:none!important}.install-btn{border:1px solid #2f7188;background:#102535;color:var(--cyan);border-radius:12px;padding:8px 13px;font-size:12px;font-weight:700;letter-spacing:.03em}.logo{width:44px;height:44px;border:1px solid #3e9bb8;border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:24px;background:linear-gradient(145deg,#17364a,#101728);box-shadow:0 0 25px #42d9ff22}
+h1{font-size:23px;letter-spacing:.12em;margin:0}.subtitle{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.hero{margin-top:22px}.hero h2{font-size:clamp(25px,6vw,38px);margin:0 0 5px}.hero p{margin:0;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:0 16px 40px}
+.toolbar{position:sticky;top:0;z-index:5;padding:12px 0;background:#080b12eF;backdrop-filter:blur(12px);border-bottom:1px solid #26344b}
+.search{width:100%;background:#111a29;border:1px solid var(--line);border-radius:14px;padding:14px 15px;color:var(--text);outline:none}
+.search:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42d9ff18}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+select{min-width:0;background:#111a29;border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--text)}
+.status{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;padding:14px 2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:17px;padding:12px;background:linear-gradient(145deg,#162337,#0e1522);color:var(--text);min-width:0;transition:.18s}
+.card:active{transform:scale(.98)}.card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:var(--glow,#42d9ff);opacity:.09;filter:blur(28px);right:-25px;top:-25px;pointer-events:none}
+.cardtop{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;position:relative;z-index:1}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;position:relative;z-index:1;filter:drop-shadow(0 8px 10px #0008)}
+.name{font-weight:750;text-transform:capitalize;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.types{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.form-tag{display:inline-block;margin-top:6px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#9fe9ff;background:#143247;border:1px solid #28536b;border-radius:99px;padding:3px 7px}.type{font-size:10px;padding:3px 8px;border-radius:99px;background:#27364c;color:#d9eaff;text-transform:uppercase;letter-spacing:.05em}
+.loadmore[hidden]{display:none!important}.loadmore{display:block;width:100%;margin:18px 0;padding:13px;border:1px solid #2f7188;border-radius:13px;background:#102535;color:var(--cyan);font-weight:700}
+.empty,.loading{padding:35px 15px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;color:#6f819e;font-size:11px;padding:24px 10px}
+.modal{position:fixed;inset:0;z-index:20;background:#02050bd9;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal.open{display:flex}.sheet{width:min(620px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#1b2b43,#0b111d 65%);border:1px solid #34506b;border-radius:24px 24px 18px 18px;padding:18px;box-shadow:0 20px 80px #000b}
+.close{float:right;border:1px solid var(--line);background:#172235;color:var(--text);border-radius:10px;padding:7px 11px}
+.detailhead{text-align:center;clear:both;padding-top:8px}.detailhead img{width:min(65%,230px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 12px 16px #0009)}
+.detailhead h2{font-size:27px;text-transform:capitalize;margin:0}.dexno{color:var(--cyan);font-size:12px;letter-spacing:.15em}
+.section{margin-top:18px}.section h3{font-size:12px;color:var(--cyan);text-transform:uppercase;letter-spacing:.13em;margin:0 0 10px}
+.stats{display:grid;gap:8px}.stat{display:grid;grid-template-columns:78px 32px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--muted);text-transform:uppercase}.bar{height:7px;border-radius:10px;background:#27364a;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:10px}
+.infochips{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#1b2a40;border:1px solid #30435e;padding:7px 10px;border-radius:10px;font-size:12px}
+.evos{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}.evo{background:#18263a;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:11px;text-transform:capitalize}.evo img{width:65px;display:block}.evo-tree{display:grid;gap:9px}.evo-level{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}.evo-card{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:150px}.evo-condition{font-size:10px;line-height:1.35;text-align:center;color:#b9c9df;background:#101b2b;border:1px solid #2b405c;border-radius:9px;padding:6px 8px;max-width:150px}.evo-btn,.form-btn{background:#18263a;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 10px;text-transform:capitalize}.evo-btn img{display:block;width:72px;height:72px;object-fit:contain}.evo-arrow{color:var(--cyan);font-weight:800}.form-list{display:flex;flex-wrap:wrap;gap:7px}
+@media(min-width:650px){header,main{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,1fr)}.modal{align-items:center}.sheet{border-radius:24px}}
+@media(min-width:950px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-top"><div class="brand"><div class="logo">◉</div><div><h1>POKÉDEX NEXUS</h1><div class="subtitle">Pokémon database · v0.5 PWA</div></div></div><button id="installBtn" class="install-btn" type="button" hidden>⬇ Instalar app</button></div>
+ <div class="hero"><h2>Explore o universo Pokémon.</h2><p>Pesquise espécies, descubra gerações e consulte informações.</p></div>
+</header>
+<main>
+ <section class="toolbar">
+  <input id="search" class="search" type="search" placeholder="Buscar por nome ou número..." autocomplete="off">
+  <div class="filters">
+   <select id="generation"><option value="">Todas as gerações</option></select>
+   <select id="type"><option value="">Todos os tipos</option></select>
+   <select id="category"><option value="">Todas as categorias</option><option value="base">Pokémon comuns</option><option value="regional">Formas regionais</option><option value="mega">Mega Evoluções</option><option value="gmax">Gigantamax</option><option value="other">Outras formas</option></select>
+   <select id="sort"><option value="id">Número: crescente</option><option value="name">Nome: A–Z</option><option value="id-desc">Número: decrescente</option></select>
+  </div>
+ </section>
+ <div class="status"><span id="count">Preparando Pokédex...</span><span id="connection">● Conectando</span></div>
+ <section id="grid" class="grid"><div class="loading">Carregando dados da PokéAPI...</div></section>
+ <button id="loadmore" class="loadmore" hidden>Carregar mais Pokémon</button>
+ <footer>POKÉDEX NEXUS v0.5 · Dados fornecidos pela PokéAPI · Interface instalável em HTTPS; fichas e imagens não salvas exigem internet.</footer>
+</main>
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+ <article class="sheet"><button class="close" id="close">Fechar ✕</button><div id="detail"><div class="loading">Carregando...</div></div></article>
+</div>
+<script>
+const API='https://pokeapi.co/api/v2';
+const generations=[
+ ['Geração I · Kanto',1,151],['Geração II · Johto',152,251],['Geração III · Hoenn',252,386],
+ ['Geração IV · Sinnoh',387,493],['Geração V · Unova',494,649],['Geração VI · Kalos',650,721],
+ ['Geração VII · Alola',722,809],['Geração VIII · Galar',810,905],['Geração IX · Paldea',906,1025]
+];
+const types=['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];
+const $=id=>document.getElementById(id);
+let all=[],shown=0,filtered=[];
+const PAGE=40;
+const typePt={normal:'Normal',fire:'Fogo',water:'Água',electric:'Elétrico',grass:'Planta',ice:'Gelo',fighting:'Lutador',poison:'Veneno',ground:'Terra',flying:'Voador',psychic:'Psíquico',bug:'Inseto',rock:'Pedra',ghost:'Fantasma',dragon:'Dragão',dark:'Sombrio',steel:'Aço',fairy:'Fada'};
+const genSelect=$('generation'),typeSelect=$('type'),categorySelect=$('category');
+generations.forEach((g,i)=>{let o=document.createElement('option');o.value=i+1;o.textContent=g[0];genSelect.append(o)});
+types.forEach(t=>{let o=document.createElement('option');o.value=t;o.textContent=typePt[t];typeSelect.append(o)});
+const cacheGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const cacheSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+async function get(url){const r=await fetch(url);if(!r.ok)throw Error('Falha ao consultar a PokéAPI');return r.json()}
+function genOf(id){return generations.findIndex(g=>id>=g[1]&&id<=g[2])+1||null}
+function formCategory(p){
+ const n=p.name.toLowerCase();
+ if(/-(alola|galar|hisui|paldea)$/.test(n))return 'regional';
+ if(n.includes('mega'))return 'mega';
+ if(n.includes('gmax')||n.includes('gigantamax'))return 'gmax';
+ if(p.id<=1025)return 'base';
+ return 'other';
+}
+const categoryPt={base:'Pokémon comum',regional:'Forma regional',mega:'Mega Evolução',gmax:'Gigantamax',other:'Outra forma'};
+function imageCandidates(p, speciesId=null){
+ const s=p?.sprites||{}, other=s.other||{};
+ const list=[other['official-artwork']?.front_default,other.home?.front_default,other.showdown?.front_default,s.front_default];
+ // Algumas formas especiais não possuem arte própria; tenta a arte oficial da espécie-base.
+ if(speciesId)list.push(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${speciesId}.png`);
+ return [...new Set(list.filter(Boolean))];
+}
+function imageHTML(p,alt,className='',speciesId=null){
+ const candidates=imageCandidates(p,speciesId), first=candidates.shift()||'';
+ return `<img class="${className}" loading="lazy" src="${first}" data-fallbacks="${encodeURIComponent(JSON.stringify(candidates))}" alt="${String(alt).replaceAll('"','&quot;')}" onerror="imageError(this)">`;
+}
+function imageError(img){
+ try{const candidates=JSON.parse(decodeURIComponent(img.dataset.fallbacks||'%5B%5D'));const next=candidates.shift();img.dataset.fallbacks=encodeURIComponent(JSON.stringify(candidates));if(next){img.src=next;return}}catch{}
+ img.onerror=null;img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="24" fill="#172235"/><text x="100" y="112" text-anchor="middle" font-size="64" fill="#91a2bd">?</text></svg>');
+}
+function applyFilters(){
+ const q=$('search').value.trim().toLowerCase(),g=Number(genSelect.value),t=typeSelect.value,c=categorySelect.value,s=$('sort').value;
+ filtered=all.filter(p=>{const dex=p.speciesId||p.id;return (!q||p.name.includes(q)||String(dex).includes(q)||String(p.id).includes(q))&&(!g||genOf(dex)===g)&&(!t||p.types.some(x=>x.type.name===t))&&(!c||formCategory(p)===c)});
+ filtered.sort((a,b)=>s==='name'?a.name.localeCompare(b.name):s==='id-desc'?(b.speciesId||b.id)-(a.speciesId||a.id):(a.speciesId||a.id)-(b.speciesId||b.id)||a.id-b.id);
+ shown=0;render();
+}
+function render(){
+ const grid=$('grid');grid.innerHTML='';
+ $('count').textContent=`${filtered.length.toLocaleString('pt-BR')} Pokémon encontrados`;
+ const batch=filtered.slice(shown,shown+PAGE);
+ if(!batch.length&&shown===0&&filtered.length===0){grid.innerHTML='<div class="empty">Nenhum Pokémon encontrado. Tente alterar sua pesquisa ou os filtros.</div>'}
+ batch.forEach(p=>{
+  const b=document.createElement('button');b.className='card';b.style.setProperty('--glow',`hsl(${(p.id*37)%360} 85% 60%)`);
+  const dex=p.speciesId||p.id, n=String(dex).padStart(4,'0'), cat=formCategory(p);
+  const formLabel=cat==='base'?'':`<span class="form-tag">${categoryPt[cat]}</span>`;
+  b.innerHTML=`<div class="cardtop"><span>#${n}</span><span>GEN ${genOf(dex)||'—'}</span></div>${imageHTML(p,p.name,'',dex)}<div class="name">${p.name.replaceAll('-',' ')}</div>${formLabel}<div class="types">${p.types.map(x=>`<span class="type">${typePt[x.type.name]||x.type.name}</span>`).join('')}</div>`;
+  b.addEventListener('click',()=>openDetail(p));grid.append(b);
+ });
+ shown+=batch.length;$('loadmore').hidden=shown>=filtered.length;
+}
+async function openDetail(p){
+ $('modal').classList.add('open');$('detail').innerHTML='<div class="loading">Consultando dados completos...</div>';
+ try{
+  const pokemon=await get(`${API}/pokemon/${p.name||p.id}`);
+  const speciesId=Number(pokemon.species.url.match(/pokemon-species\/(\d+)/)?.[1]||pokemon.id);
+  const species=await get(`${API}/pokemon-species/${speciesId}`);
+  const entry=species.flavor_text_entries?.find(e=>e.language.name==='pt')||species.flavor_text_entries?.find(e=>e.language.name==='en');
+  const desc=(entry?.flavor_text||'Descrição não disponível.').replace(/[\n\f]/g,' ');
+  const stats=pokemon.stats.map(s=>`<div class="stat"><span>${({hp:'HP',attack:'Ataque',defense:'Defesa','special-attack':'Atq. especial','special-defense':'Def. especial',speed:'Velocidade'})[s.stat.name]||s.stat.name}</span><b>${s.base_stat}</b><div class="bar"><i style="width:${Math.min(100,s.base_stat/255*100)}%"></i></div></div>`).join('');
+  const abilities=pokemon.abilities.map(a=>`<span class="chip">${a.ability.name.replaceAll('-',' ')}${a.is_hidden?' · oculta':''}</span>`).join('');
+  const varieties=species.varieties||[];
+  const forms=varieties.map(v=>`<button class="form-btn" data-name="${v.pokemon.name}">${v.pokemon.name.replaceAll('-',' ')}</button>`).join('');
+  let evolutionHTML='<div class="chip">Cadeia evolutiva não disponível.</div>';
+  try{
+   const evoData=await get(species.evolution_chain.url);
+   function evolutionConditions(details){
+    if(!details?.length)return '';
+    const labels=details.map(d=>{
+     const trigger=d.trigger?.name;
+     const parts=[];
+     if(trigger==='level-up')parts.push(d.min_level?`Subir ao nível ${d.min_level}`:'Subir de nível');
+     else if(trigger==='use-item')parts.push(`Usar ${d.item?.name?.replaceAll('-',' ')||'um item'}`);
+     else if(trigger==='trade')parts.push('Trocar Pokémon');
+     else if(trigger==='shed')parts.push('Evolução especial ao atingir os requisitos de Shedinja');
+     else if(trigger)parts.push(({'spin':'Girar o personagem','tower-of-darkness':'Concluir a Torre das Trevas','tower-of-waters':'Concluir a Torre das Águas','three-critical-hits':'Acertar três golpes críticos','take-damage':'Receber dano nas condições específicas','other':'Condição especial'})[trigger]||trigger.replaceAll('-',' '));
+     if(d.min_happiness)parts.push(`Amizade mínima: ${d.min_happiness}`);
+     if(d.min_beauty)parts.push(`Beleza mínima: ${d.min_beauty}`);
+     if(d.time_of_day)parts.push(d.time_of_day==='day'?'Durante o dia':d.time_of_day==='night'?'Durante a noite':`Período: ${d.time_of_day}`);
+     if(d.held_item?.name)parts.push(`Segurando ${d.held_item.name.replaceAll('-',' ')}`);
+     if(d.gender!==null&&d.gender!==undefined)parts.push(d.gender===1?'Somente fêmea':'Somente macho');
+     if(d.known_move?.name)parts.push(`Conhecer ${d.known_move.name.replaceAll('-',' ')}`);
+     if(d.known_move_type?.name)parts.push(`Conhecer golpe do tipo ${typePt[d.known_move_type.name]||d.known_move_type.name}`);
+     if(d.location?.name)parts.push(`Em ${d.location.name.replaceAll('-',' ')}`);
+     if(d.trade_species?.name)parts.push(`Trocar por ${d.trade_species.name.replaceAll('-',' ')}`);
+     if(d.party_species?.name)parts.push(`Ter ${d.party_species.name.replaceAll('-',' ')} na equipe`);
+     if(d.party_type?.name)parts.push(`Ter Pokémon do tipo ${typePt[d.party_type.name]||d.party_type.name} na equipe`);
+     if(d.needs_overworld_rain)parts.push('Com chuva no mundo');
+     if(d.turn_upside_down)parts.push('Com o aparelho virado de cabeça para baixo');
+     if(d.relative_physical_stats===1)parts.push('Ataque maior que Defesa');
+     if(d.relative_physical_stats===-1)parts.push('Defesa maior que Ataque');
+     if(d.relative_physical_stats===0)parts.push('Ataque igual à Defesa');
+     if(d.min_affection)parts.push(`Carinho mínimo: ${d.min_affection}`);
+     if(d.min_level&&trigger!=='level-up')parts.push(`Nível mínimo: ${d.min_level}`);
+     if(d.min_happiness===0)parts.push('Amizade não pode estar elevada');
+     return parts.join(' · ')||'Condição especial; consulte os detalhes do jogo.';
+    });
+    return [...new Set(labels)].join(' / ');
+   }
+   async function makeEvolutionNode(node){
+    const name=node.species.name;
+    const safeName=name.replaceAll('-',' ');
+    // Resolve the species' default variety to obtain the correct image and Pokémon record.
+    let recordUrl=null, img='', evoSpeciesId=null;
+    try{
+     const speciesRecord=await get(node.species.url);
+     evoSpeciesId=speciesRecord.id;
+     const preferred=speciesRecord.varieties?.find(v=>v.is_default)||speciesRecord.varieties?.[0];
+     recordUrl=preferred?.pokemon?.url||null;
+     if(recordUrl){const evoPokemon=await get(recordUrl);img=imageHTML(evoPokemon,safeName,'',evoSpeciesId)}
+    }catch{}
+    const children=await Promise.all(node.evolves_to.map(makeEvolutionNode));
+    const condition=evolutionConditions(node.evolution_details);
+    return `<div class="evo-level"><div class="evo-card"><button class="evo-btn" data-species="${name}" ${recordUrl?`data-pokemon-url="${recordUrl}"`:''}>${img?img:'<span style="display:block;width:72px;height:72px;display:grid;place-items:center;color:var(--muted)">Imagem indisponível</span>'}${safeName}</button>${condition?`<div class="evo-condition">${condition}</div>`:''}</div></div>${children.length?`<div class="evo-arrow">↓</div>${children.join('<div class="evo-arrow">↘</div>')}`:''}`;
+   }
+   evolutionHTML=`<div class="evo-tree">${await makeEvolutionNode(evoData.chain)}</div>`;
+  }catch{}
+  $('detail').innerHTML=`<div class="detailhead"><div class="dexno">Nº ${String(speciesId).padStart(4,'0')} · GERAÇÃO ${genOf(speciesId)||'—'}</div>${imageHTML(pokemon,pokemon.name,'',speciesId)}<h2>${pokemon.name.replaceAll('-',' ')}</h2><div class="types" style="justify-content:center">${pokemon.types.map(x=>`<span class="type">${typePt[x.type.name]||x.type.name}</span>`).join('')}</div></div>
+  <div class="section"><h3>Dados básicos</h3><div class="infochips"><span class="chip">Altura: ${(pokemon.height/10).toFixed(1)} m</span><span class="chip">Peso: ${(pokemon.weight/10).toFixed(1)} kg</span><span class="chip">Espécie: ${species.genera.find(x=>x.language.name==='pt')?.genus||'—'}</span></div></div>
+  <div class="section"><h3>Descrição</h3><div class="chip">${desc}</div></div>
+  <div class="section"><h3>Atributos base</h3><div class="stats">${stats}</div></div>
+  <div class="section"><h3>Habilidades</h3><div class="infochips">${abilities}</div></div>
+  <div class="section"><h3>Formas e variações disponíveis</h3><p style="color:var(--muted);font-size:12px;margin:0 0 9px">Selecione uma forma para consultar seus dados. A lista depende dos registros disponíveis na PokéAPI.</p><div class="form-list">${forms||'<span class="chip">Nenhuma variação listada.</span>'}</div></div>
+  <div class="section"><h3>Cadeia evolutiva</h3>${evolutionHTML}</div>
+  <div class="section"><h3>Experiência base</h3><span class="chip">${pokemon.base_experience??'Não disponível'}</span></div>`;
+  $('detail').querySelectorAll('[data-name], [data-species]').forEach(btn=>btn.addEventListener('click',async()=>{
+   const pokemonName=btn.dataset.name;
+   const speciesName=btn.dataset.species;
+   const pokemonUrl=btn.dataset.pokemonUrl;
+   $('detail').innerHTML='<div class="loading">Abrindo forma ou evolução...</div>';
+   try{
+    let next;
+    if(pokemonUrl){
+     try{next=await get(pokemonUrl)}catch{}
+    }
+    if(!next && pokemonName){next=await get(`${API}/pokemon/${pokemonName}`)}
+    if(!next && speciesName){
+     const speciesResult=await get(`${API}/pokemon-species/${speciesName}`);
+     const defaultVariety=speciesResult.varieties?.find(v=>v.is_default)||speciesResult.varieties?.[0];
+     if(defaultVariety?.pokemon?.url)next=await get(defaultVariety.pokemon.url);
+    }
+    if(!next)throw Error('Registro não encontrado');
+    openDetail(next);
+   }catch{$('detail').innerHTML='<div class="empty">Não foi possível localizar os dados dessa evolução na PokéAPI. Tente novamente em instantes.</div>'}
+  }));
+ }catch(e){$('detail').innerHTML='<div class="empty">Não foi possível carregar os detalhes. Verifique sua conexão e tente novamente.</div>'}
+}
+$('close').onclick=()=>$('modal').classList.remove('open');
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
+$('loadmore').onclick=()=>{if(shown<filtered.length)render();};
+['search','generation','type','category','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',applyFilters));
+async function init(){
+ const cached=cacheGet('nexus-pokemon-v3');
+ try{
+  if(cached?.length){all=cached;$('connection').textContent='● Dados em cache';applyFilters()}
+  const list=await get(`${API}/pokemon?limit=2000`);
+  const details=new Array(list.results.length);let cursor=0,done=0;
+  async function worker(){while(cursor<list.results.length){const index=cursor++;const item=list.results[index];const id=Number(item.url.match(/pokemon\/(\d+)/)?.[1]);if(!id)continue;
+   const local=cacheGet(`nexus-p-${id}`);
+   if(local?.speciesId){details[index]=local}else{try{const p=await get(item.url);const slim={id:p.id,name:p.name,types:p.types,sprites:p.sprites,speciesId:Number(p.species.url.match(/pokemon-species\/(\d+)/)?.[1]||p.id)};cacheSet(`nexus-p-${id}`,slim);details[index]=slim}catch{details[index]=null}}
+   done++;if(done%25===0){$('count').textContent=`Sincronizando dados: ${done} de ${list.results.length}`}
+  }}
+  await Promise.all(Array.from({length:12},()=>worker()));
+  all=details.filter(Boolean).sort((a,b)=>a.id-b.id);cacheSet('nexus-pokemon-v3',all);
+  $('connection').textContent='● Sincronizado';applyFilters();
+ }catch(e){
+  if(!all.length){$('grid').innerHTML='<div class="empty">Não foi possível acessar a PokéAPI. Conecte-se à internet e recarregue a página.</div>';$('count').textContent='Sem dados disponíveis';$('connection').textContent='● Offline'}
+ }
+}
+init();
+
+// v0.5 — Base PWA (Service Worker + indicador online/offline + botão Instalar)
+let deferredInstallPrompt=null;
+const installBtn=$('installBtn');
+function updateNetworkBadge(){
+ if(!navigator.onLine){$('connection').textContent='● Offline (interface local)'}
+ else if($('connection').textContent.includes('Offline')){$('connection').textContent=all.length?'● Online (cache pronto)':'● Online'}
+}
+window.addEventListener('online',updateNetworkBadge);
+window.addEventListener('offline',updateNetworkBadge);
+updateNetworkBadge();
+
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();
+ deferredInstallPrompt=e;
+ if(installBtn)installBtn.hidden=false;
+});
+if(installBtn){
+ installBtn.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  try{await deferredInstallPrompt.userChoice}catch{}
+  deferredInstallPrompt=null;
+  installBtn.hidden=true;
+ });
+}
+window.addEventListener('appinstalled',()=>{
+ deferredInstallPrompt=null;
+ if(installBtn)installBtn.hidden=true;
+});
+
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+ });
+}
+</script>
+</body>
+</html>

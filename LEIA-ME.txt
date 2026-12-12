@@ -1,0 +1,62 @@
+POKÉDEX NEXUS — VERSÃO 0.3
+
+Novidade:
+- A árvore evolutiva agora mostra as condições de evolução informadas pela PokéAPI.
+- Exemplos de condições: nível, amizade, horário, item, troca, golpe conhecido, local e requisitos especiais.
+- Evoluções ramificadas continuam sendo exibidas separadamente.
+- As fichas individuais e a consulta de formas/evoluções permanecem disponíveis.
+
+Como atualizar:
+1. Baixe e extraia o ZIP.
+2. Abra o novo index.html no navegador.
+3. Se estiver vendo a versão antiga, feche a aba anterior e abra o arquivo novo.
+
+Nota:
+As condições são apresentadas com base nos dados disponíveis na PokéAPI. Alguns requisitos específicos dos jogos podem aparecer como condição especial ou não estar detalhados. A API exige conexão para consultar dados ainda não armazenados no cache.
+
+
+VERSÃO 0.3.1 — CORREÇÃO DE IMAGENS DE FORMAS
+- Tenta arte oficial, Pokémon HOME, Pokémon Showdown e sprite padrão.
+- Quando uma forma não tem imagem própria, tenta a arte oficial da espécie-base.
+- Se todas as fontes falharem, exibe um marcador neutro em vez de uma imagem quebrada.
+- Atualiza o cache para guardar também o número da espécie-base.
+
+
+VERSÃO 0.4 — CATEGORIAS DE FORMAS
+- Novo filtro de categoria: Pokémon comuns, formas regionais, Mega Evoluções, Gigantamax e outras formas.
+- A geração é identificada pelo número da espécie-base, inclusive nas formas alternativas.
+- A numeração exibida nos cards usa o número da Pokédex Nacional da espécie-base, evitando números internos da API nas formas.
+- A busca também encontra pelo número da espécie-base.
+- As formas continuam sendo abertas individualmente para consultar tipos, atributos, habilidades e imagens.
+- A classificação usa os nomes e identificadores publicados pela PokéAPI; algumas variantes especiais podem ficar em “Outras formas”.
+
+
+ATUALIZAÇÃO 0.4.1
+- O botão "Carregar mais Pokémon" agora desaparece corretamente quando todos os resultados dos filtros atuais já foram exibidos.
+- Corrigida a regra visual que fazia o botão aparecer mesmo com o atributo hidden.
+- Ao terminar a lista, não aparece mais a mensagem incorreta "Nenhum Pokémon encontrado".
+- Ao alterar os filtros, a lista é reiniciada e o botão volta a aparecer somente se houver mais resultados para carregar.
+
+
+ATUALIZAÇÃO 0.5 — BASE PWA INSTALÁVEL (GITHUB PAGES)
+Novidades:
+- Adicionado manifest.webmanifest com caminhos relativos compatíveis com GitHub Pages.
+- Adicionados ícones do aplicativo (icons/icon-192.png e icons/icon-512.png).
+- Adicionado service-worker.js para manter a interface do app (HTML, manifesto e ícones) disponível mesmo sem internet após o primeiro acesso em HTTPS.
+- Adicionado botão discreto "Instalar app" no topo (aparece automaticamente no navegador quando a instalação PWA estiver disponível).
+- Adicionado aviso de status Online/Offline na barra de status.
+- Todas as funções anteriores (pesquisa, filtros, categorias, evoluções com condições, fallback de imagens e paginação) foram preservadas.
+
+Como publicar no GitHub Pages:
+1. Extraia o ZIP no celular ou computador.
+2. Crie um repositório público no GitHub (ex: pokedex-nexus).
+3. Envie TODO o conteúdo de dentro da pasta pokedex_nexus para a raiz do repositório (index.html, manifest.webmanifest, service-worker.js, LEIA-ME.txt e a pasta icons com os dois PNGs).
+4. No GitHub, vá em Settings > Pages > Branch: main (pasta /root) e salve.
+5. Aguarde cerca de 1 a 2 minutos e abra o link https://SEU-USUARIO.github.io/pokedex-nexus/ no Chrome do Android.
+6. Toque em "Instalar app" no topo ou no menu do navegador ("Instalar aplicativo" / "Adicionar à tela inicial").
+
+Limitações importantes desta versão (v0.5):
+- A instalação PWA e o Service Worker só funcionam em endereço HTTPS (como GitHub Pages). Abrir o index.html direto da pasta Downloads (file:// ou content://) não ativa a instalação como app.
+- Nesta etapa v0.5, apenas a interface do aplicativo fica salva no Service Worker; fichas detalhadas e imagens que ainda não estiverem em cache continuam precisando de internet. O cache automático de fichas/imagens será feito na próxima etapa (v0.5.1).
+
+- Ícone atualizado com a imagem da Pokédex enviada (192x192 e 512x512 com margem segura para Android).
